@@ -4,10 +4,10 @@ import selfie from "/selfie.png"
 import Background from "./Background"
 
 const interests = [
-    { label: "Exploring new technologies", color: "bg-[#c9a7ff]" },
-    { label: "Playing badminton  >:)", color: "bg-[#c9a7ff]" },
-    { label: "Improving programming skills & building projects", color: "bg-[#c9a7ff]" },
-    { label: "Connecting with people who share similar interests", color: "bg-[#c9a7ff]" },
+    "Exploring new technologies",
+    "Playing badminton  >:)",
+    "Improving programming skills & building projects",
+    "Connecting with people who share similar interests",
 ]
 
 function About({ themeClass, setMenuSelected }) {
@@ -51,22 +51,22 @@ function About({ themeClass, setMenuSelected }) {
                     </h2>
 
                     <p className="text-xs sm:text-sm leading-relaxed">
-                        I <span className="solid-bg bg-[#c9a7ff] text-white px-1 rounded font-bold">love</span> coding and exploring new technologies. I’d say one of my strengths is my ability to learn quickly, adapt to new challenges, and apply what I learn to achieve my goals. 
+                        I <span className="solid-bg px-1 rounded font-bold">love</span> coding and exploring new technologies. I’d say one of my strengths is my ability to learn quickly, adapt to new challenges, and apply what I learn to achieve my goals.
                     </p>
 
-                    <motion.span className="comic-btn bg-[#c9a7ff] text-black px-2.5 py-0.5 text-xs self-start -rotate-1 mt-1 rounded">Things I like</motion.span>
+                    <motion.span className="comic-btn px-2.5 py-0.5 text-xs self-start -rotate-1 mt-1 rounded">Things I like</motion.span>
 
                     <div className="flex flex-col gap-1.5">
-                        {interests.map((item, i) => (
+                        {interests.map((interest, i) => (
                             <motion.div
-                                key={item.label}
+                                key={interest}
                                 initial={{ opacity: 0, x: -10 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.3, delay: i * 0.08 }}
-                                className={`solid-bg text-black flex items-center gap-1.5 ${item.color} border-[3px] border-[#1a1033] rounded-xl px-2.5 py-1 text-[11px] sm:text-xs shadow-[3px_3px_0_#1a1033] ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"}`}
+                                className={`solid-bg flex items-center gap-1.5 border-[3px] border-[#0b0418] rounded-xl px-2.5 py-1 text-[11px] sm:text-xs shadow-[3px_3px_0_#0b0418] ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"}`}
                             >
                                 <Keyframe className="shrink-0 w-4 h-4" />
-                                <span>{item.label}</span>
+                                <span>{interest}</span>
                             </motion.div>
                         ))}
                     </div>

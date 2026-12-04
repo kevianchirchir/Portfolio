@@ -9,13 +9,28 @@ import { useNavigate } from 'react-router-dom'
 
 const projects = [
     {
-        name: "My Portfolio",
-        tag: "React • TailwindCSS • Motion • React Router • EmailJS API • SwiperJS",
-        img: images["../assets/projects/portfolio.png"].default,
-        description: "An animated and responsive portfolio built with React and TailwindCSS.",
-        github: "https://github.com/kevianchirchir/Portfolio",
+        name: "Spotless",
+        tag: "Python, React, JavaScript, Spotify Web SDK",
+        img: images["../assets/projects/spotless.png"].default,
+        description: "A lightweight Spotify desktop client built with React and Python, Achieving better resource usage and startup times in comparison to the native desktop application.",
+        github: "https://github.com/kevianchirchir/spotless",
         demo: null,
-        color: "bg-[#b700ff]"
+    },
+    {
+        name: "VOLT System Monitor",
+        tag: "Python, React, JavaScript, SQL",
+        img: images["../assets/projects/VOLT.png"].default,
+        description: "Monitor your hardware in real time, explore system statistics, and keep an eye on the resources powering your machine — all from one centralized dashboard.",
+        github: "https://github.com/kevianchirchir/Volt-System-Monitor",
+        demo: null,
+    },
+    {
+        name: "AppScope",
+        tag: "Python, SQL", 
+        img: images["../assets/projects/inprogress.png"].default,
+        description: "A simple app to benchmark metrics against two different applications, providing key insights based off the performance measured by each app",
+        github: "https://github.com/kevianchirchir/AppScope",
+        demo: null,
     },
     {
         name: "Blob AI Chatbot 🤖",
@@ -24,17 +39,16 @@ const projects = [
         description: "An AI-powered chatbot built with React, integrating API-based responses.",
         github: "https://github.com/kevianchirchir/Blob-Ai-Chatbot",
         demo: "https://kevianchirchir.github.io/Blob-Ai-Chatbot/",
-        color: "bg-[#0072f5]"
     },
     {
-        name: "Bible Reader",
-        tag: "React • UI Design • API",
-        img: images["../assets/projects/bible.png"].default,
-        description: "A clean and responsive Bible reading interface built with React.",
-        github: "https://github.com/kevianchirchir/Bible-Reader",
-        demo: "unavailable",
-        color: "bg-[#d6b600]"
-    }
+        name: "My Portfolio",
+        tag: "React • TailwindCSS • Motion • React Router • EmailJS API • SwiperJS",
+        img: images["../assets/projects/portfolio.png"].default,
+        description: "An animated and responsive portfolio built with React and TailwindCSS.",
+        github: "https://github.com/kevianchirchir/Portfolio",
+        demo: null,
+    },
+
 ]
 
 function Projects() {
@@ -81,48 +95,48 @@ function Projects() {
                 pagination={{ clickable: true }}
                 className="w-full max-w-4xl !pb-10"
                 style={{
-                    "--swiper-pagination-color": "#ff4fb8",
-                    "--swiper-pagination-bullet-inactive-color": "#1a1033",
-                    "--swiper-pagination-bullet-inactive-opacity": "0.35"
+                    "--swiper-pagination-color": "#ffffff",
+                    "--swiper-pagination-bullet-inactive-color": "#9ca3af",
+                    "--swiper-pagination-bullet-inactive-opacity": "1"
                 }}
             >
                 {projects.map((project) => (
                     <SwiperSlide key={project.name} className="!h-auto p-2 pr-3 pb-3">
                         <div className="comic-panel flex flex-col md:flex-row w-full overflow-hidden">
 
-                            <div className={`solid-bg w-full md:w-2/5 h-44 sm:h-52 md:h-80 overflow-hidden ${project.color} border-b-[3px] md:border-b-0 md:border-r-[3px] border-[#1a1033]`}>
-                                <img src={project.img} alt={project.name} className="w-full h-full object-cover" />
+                            <div className="w-full md:w-3/5 h-44 sm:h-52 md:h-80 overflow-hidden bg-none rounded-2xl">
+                                <img src={project.img} alt={project.name} className="rounded-2xl shadow-3xl w-full h-full object-contain" />
                             </div>
 
                             <div className="flex flex-col gap-3 p-5 sm:p-6 md:p-8 flex-1">
                                 <div>
-                                    <span className={`solid-bg ${project.color} text-white border-2 border-[#1a1033] rounded-full px-2.5 py-0.5 text-xs inline-block`}>
+                                    <span className="solid-bg border-2 bg-fuchsia-900 border-[#0b0418] rounded-full px-2.5 py-0.5 text-sm inline-block">
                                         {project.tag}
                                     </span>
-                                    <h3 className="font-bold text-lg sm:text-xl lg:text-2xl mt-2">
+                                    <h3 className="font-bold text-xl sm:text-2xl lg:text-3xl mt-2">
                                         {project.name}
                                     </h3>
                                 </div>
 
-                                <p className="text-sm leading-relaxed">{project.description}</p>
+                                <p className="text-base sm:text-lg leading-relaxed">{project.description}</p>
 
                                 <div className="flex flex-wrap gap-3 mt-auto pt-2">
                                     <a
                                         href={project.github}
                                         target="_blank" rel="noreferrer"
-                                        className="comic-btn bg-white text-black px-4 py-1.5 text-xs sm:text-sm"
+                                        className="comic-btn bg-white text-black github-btn px-4 py-1.5 text-sm sm:text-base"
                                     >
                                         GitHub ↗
                                     </a>
 
-                                    <button
-                                        onClick={() => handleDemo(project.demo)}
-                                        disabled={!project.demo}
-                                        className={`comic-btn px-4 py-1.5 text-xs sm:text-sm cursor-pointer
-                                            ${project.demo ? "bg-[#c9a7ff]" : "bg-[#e9e2f0] opacity-70 !cursor-not-allowed"}`}
-                                    >
-                                        {project.demo ? "Live demo ↗" : "You are here 😄"}
-                                    </button>
+                                    {project.demo && (
+                                        <button
+                                            onClick={() => handleDemo(project.demo)}
+                                            className="comic-btn demo-btn bg-purple-500 text-white px-4 py-1.5 text-sm sm:text-base cursor-pointer"
+                                        >
+                                            Live demo ↗
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </div>

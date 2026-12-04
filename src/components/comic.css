@@ -1,18 +1,18 @@
-/* Replace your old comic block in index.css with this.
-   The Comic Neue web font is loaded from index.html (see the <link> tags), not from CSS. */
 :root {
-  /* Real Comic Sans where it exists (Windows/Mac), Comic Neue web font everywhere else (phones).
-     Ends in sans-serif, NOT cursive: on phones "cursive" is a handwriting script font. */
   --font-comic: "Comic Sans MS", "Comic Sans", "Comic Neue", sans-serif;
 }
 
-/* Everything. !important so no Tailwind class (like font-comic) or inline style can override it. */
 *, *::before, *::after, ::placeholder, input, textarea, button, select {
   font-family: var(--font-comic) !important;
 }
 
-:root { --ink: #1a1033; --paper: #fff7e6; --text: #1a1033; }
-[data-mode="dark"] { --paper: #3b2270; --text: #fdf4ff; --ink: #0b0418; }
+:root {
+  --ink: #0b0418;
+  --paper: #291344;
+  --text: #fdf4ff;
+  --surface: #291344;
+  --input-bg: #1a0b33;
+}
 
 /* In a components layer so Tailwind utilities (bg-*, rounded-*, shadow-*) can override them */
 @layer components {
@@ -25,6 +25,7 @@
   }
   .comic-btn {
     color: var(--text);
+    background-color: var(--surface);
     font-weight: 700;
     border: 3px solid var(--ink);
     border-radius: 999px;
@@ -35,7 +36,7 @@
   .comic-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); transition-duration: .08s; }
 
   .comic-input {
-    background: var(--input-bg, #fff);
+    background: var(--input-bg);
     color: var(--text);
     border: 3px solid var(--ink);
     border-radius: .9rem;
@@ -43,8 +44,8 @@
     font-size: .875rem;
     transition: box-shadow .2s ease;
   }
-  .comic-input::placeholder { color: #1a103399; }
-  .comic-input:focus { outline: none; box-shadow: 3px 3px 0 #ff8fd0; }
+  .comic-input::placeholder { color: #fdf4ff99; }
+  .comic-input:focus { outline: none; box-shadow: 3px 3px 0 #6d4a91; }
 
   .halftone {
     background-image: radial-gradient(rgba(217, 70, 239, .22) 1.6px, transparent 1.7px);
@@ -52,38 +53,17 @@
   }
 }
 
-/* ---------- Night mode: darker fills + light text (anything too bright is toned down) ---------- */
-[data-mode="dark"] { --input-bg: #241044; }
-[data-mode="dark"] .bg-\[\#ffe066\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #8a6a10; }
-[data-mode="dark"] .bg-\[\#ff8fd0\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #a3236f; }
-[data-mode="dark"] .bg-\[\#7ee8c7\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #11805f; }
-[data-mode="dark"] .bg-\[\#8fd3ff\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #1d6c9e; }
-[data-mode="dark"] .bg-\[\#c9a7ff\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #6a3fb5; }
-[data-mode="dark"] .bg-\[\#ffd1ec\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #6e2a56; }
-[data-mode="dark"] .bg-\[\#fff0a8\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #6f5a14; }
-[data-mode="dark"] .bg-\[\#c4f5e6\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #17594a; }
-[data-mode="dark"] .bg-\[\#cfeaff\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #1f4f73; }
-[data-mode="dark"] .bg-\[\#e5d4ff\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #4a2f78; }
-[data-mode="dark"] .bg-\[\#ffc9c9\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #7a2a2a; }
-[data-mode="dark"] .bg-\[\#e9e2f0\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #3a2f4f; }
-[data-mode="dark"] .bg-\[\#fff7e6\]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #3b2270; }
-[data-mode="dark"] .bg-white\/70:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg), [data-mode="dark"] .bg-white\/80:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg), [data-mode="dark"] .bg-white:not(.social):not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: #3b2270; }
-[data-mode="dark"] [class*="#1a1033"]:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { color: #fdf4ff; }
-[data-mode="dark"] [class*="hover:bg-[#1a1033]"]:hover:not(.keep-colors, .keep-colors *, .comic-btn, .solid-bg) { background-color: rgba(255,255,255,.12); }
+.comic-btn, .comic-btn *, .solid-bg, .solid-bg * { color: #fdf4ff; }
+.solid-bg { background-color: var(--surface); }
+.comic-btn.social { background-color: #fff; }
+.comic-btn.github-btn { background-color: #fff; color: #111; }
+.comic-btn.demo-btn { background-color: #513078; }
 [data-mode="dark"] .swiper { --swiper-pagination-bullet-inactive-color: #fdf4ff !important; }
 [data-mode="dark"] .halftone span { opacity: .55; }
 [data-mode="dark"] .halftone { background-image: radial-gradient(rgba(217,70,239,.14) 1.6px, transparent 1.7px); }
-
-/* Add class "keep-colors" to any element to keep its light-mode colors in night mode */
-.keep-colors { --paper: #fff7e6; --text: #1a1033; --ink: #1a1033; --input-bg: #fff; color: #1a1033; }
-
-/* Solid-colored stickers/buttons keep their bright fill AND dark text in both modes */
-.comic-btn, .comic-btn *, .solid-bg, .solid-bg * { color: #1a1033; }
 
 /* Phones: scale everything (text, spacing, widths) down ~6% */
 @media (max-width: 639px) {
   html { font-size: 93.75%; }
 }
-
-/* Page background behind the browser bar / overscroll (Content.jsx keeps this in sync with the mode) */
-html, body { background-color: #ffe9f6; overscroll-behavior: none; }
+html, body { background-color: #1a0b33; overscroll-behavior: none; }

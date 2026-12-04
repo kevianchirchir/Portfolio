@@ -4,7 +4,7 @@ import Background from "./Background"
 
 function Unavailable() {
     return (
-        <div className="w-full h-screen flex items-center justify-center bg-[#ffd1ec] overflow-hidden relative px-4">
+        <div className="w-full h-screen flex items-center justify-center bg-[#1a0b33] text-white overflow-hidden relative px-4">
             <Background />
 
             <motion.div
@@ -21,7 +21,7 @@ function Unavailable() {
                 </motion.div>
 
                 <h1 className="text-3xl font-bold">
-                    <span className="bg-[#ffe066] px-3 rounded-lg border-[3px] border-[#1a1033] inline-block rotate-2">Uh oh!</span>
+                    <span className="bg-[#291344] px-3 rounded-lg border-[3px] border-[#0b0418] inline-block rotate-2">Uh oh!</span>
                 </h1>
 
                 <p className="text-sm leading-relaxed max-w-xs">
@@ -33,7 +33,7 @@ function Unavailable() {
                     href="/"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    className="comic-btn w-full py-2.5 text-sm bg-[#ff8fd0]"
+                    className="comic-btn w-full py-2.5 text-sm"
                 >
                     ← Go back home
                 </motion.a>

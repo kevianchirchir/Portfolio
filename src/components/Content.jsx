@@ -2,7 +2,6 @@ import { Typewriter } from "react-simple-typewriter";
 import { motion, useMotionValue, MotionConfig } from "motion/react"
 import StackIcon from "tech-stack-icons";
 import { useState, useEffect, useRef } from "react";
-import { Sun, Moon } from "@boxicons/react";
 import About from "./About"
 import Contact from "./Contact"
 import Projects from "./Projects"
@@ -16,6 +15,26 @@ const icons = [
     "github", "supabase", "sqlite", "js",
     "mysql", "typescript", "powershell", "reactrouter"
 ];
+
+const iconLabels = {
+    tailwindcss: "Tailwind CSS",
+    react: "React",
+    java: "Java",
+    azure: "Azure",
+    css3: "CSS3",
+    electron: "Electron",
+    python: "Python",
+    html5: "HTML5",
+    git: "Git",
+    github: "GitHub",
+    supabase: "Supabase",
+    sqlite: "SQLite",
+    js: "JavaScript",
+    mysql: "MySQL",
+    typescript: "TypeScript",
+    powershell: "PowerShell",
+    reactrouter: "React Router",
+};
 
 const iconLinks = {
     tailwindcss: "https://tailwindcss.com",
@@ -37,21 +56,16 @@ const iconLinks = {
     reactrouter: "https://reactrouter.com/"
 };
 
-const tileColors = ["bg-[#ffd1ec]", "bg-[#fff0a8]", "bg-[#c4f5e6]", "bg-[#cfeaff]", "bg-[#e5d4ff]"]
-
-function Content({ modeSelected, setMenuSelected, setModeSelected }) {
+function Content({ modeSelected, setMenuSelected }) {
     const x = useMotionValue(0)
-    // Section backgrounds are set here (not from themeClass) so both modes always have good contrast.
-    const bg = modeSelected === "dark"
-        ? "bg-[#1a0b33] text-white duration-500"
-        : "bg-[#ffe9f6] text-[#1a1033] duration-500"
+    const bg = "bg-[#1a0b33] text-white duration-500"
     const containerRef = useRef(null)
     const innerRef = useRef(null)
     const [limit, setLimit] = useState(-1050)
 
-    // Match the page + browser-bar color to the current mode (removes the white strip on phones)
+    // Match the page and browser bar to the fixed dark mode.
     useEffect(() => {
-        const color = modeSelected === "dark" ? "#1a0b33" : "#ffe9f6"
+        const color = "#1a0b33"
         document.documentElement.style.backgroundColor = color
         document.body.style.backgroundColor = color
         let meta = document.querySelector('meta[name="theme-color"]')
@@ -61,7 +75,7 @@ function Content({ modeSelected, setMenuSelected, setModeSelected }) {
             document.head.appendChild(meta)
         }
         meta.setAttribute("content", color)
-    }, [modeSelected])
+    }, [])
 
     useEffect(() => {
         const calculate = () => {
@@ -87,14 +101,6 @@ function Content({ modeSelected, setMenuSelected, setModeSelected }) {
             >
                 <Background />
 
-                <button
-                    aria-label="Toggle theme"
-                    className="comic-btn md:hidden z-[600] fixed bottom-5 right-5 cursor-pointer w-11 h-11 p-0 flex items-center justify-center !rounded-full bg-[#c9a7ff]"
-                    onClick={() => setModeSelected(modeSelected === "light" ? "dark" : "light")}
-                >
-                    {modeSelected === "light" ? <Sun /> : <Moon />}
-                </button>
-
                 {/* Hero: speech bubble */}
                 <div className="relative z-10 flex flex-col items-center text-center">
                     <motion.div
@@ -119,7 +125,7 @@ function Content({ modeSelected, setMenuSelected, setModeSelected }) {
                                     delaySpeed={1000}
                                 />
                             </h1>
-                            <div className="absolute -bottom-[14px] left-1/2 -translate-x-1/2 w-6 h-6 rotate-45 bg-[#fff7e6] border-r-[3px] border-b-[3px] border-[#1a1033]" />
+                            <div className="absolute -bottom-[14px] left-1/2 -translate-x-1/2 w-6 h-6 rotate-45 bg-white border-r-[3px] border-b-[3px] border-[#0b0418]" />
                         </motion.div>
                     </motion.div>
 
@@ -130,8 +136,8 @@ function Content({ modeSelected, setMenuSelected, setModeSelected }) {
                         className="flex flex-col items-center gap-3 mt-8"
                     >
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-center">
-                            <motion.span animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }} className="comic-btn text-black bg-[#ffe066] px-3 py-1 -rotate-2">Computer Programming @ Fanshawe</motion.span>
-                            <motion.span animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut", delay: 0.6 }} className="comic-btn text-black bg-[#7ee8c7] px-3 py-1 rotate-1">Front-End Developer · React · UI Building</motion.span>
+                            <motion.span animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }} className="comic-btn px-3 py-1 -rotate-2">Computer Programming @ Fanshawe</motion.span>
+                            <motion.span animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut", delay: 0.6 }} className="comic-btn px-3 py-1 rotate-1">Software Engineer</motion.span>
                         </div>
 
                         <div className="flex items-center gap-4 mt-1">
@@ -163,7 +169,7 @@ function Content({ modeSelected, setMenuSelected, setModeSelected }) {
                         transition={{ delay: 0.9, duration: 0.4 }}
                         className="flex flex-col items-center gap-2 mt-8 w-full"
                     >
-                        <motion.span animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 1 }} className="comic-btn text-black bg-[#ff8fd0] px-3 py-0.5 text-sm rotate-1">My tech stack</motion.span>
+                        <motion.span animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 1 }} className="comic-btn px-3 py-0.5 text-sm rotate-1">My tech stack</motion.span>
 
                         <div ref={containerRef} className="comic-panel w-4/5 max-w-[18rem] sm:w-full sm:max-w-xl overflow-hidden p-2 sm:p-3 border-3 rounded-2xl !shadow-[4px_4px_0_#1a1033]">
                             <motion.div
@@ -174,21 +180,25 @@ function Content({ modeSelected, setMenuSelected, setModeSelected }) {
                                 style={{ x }}
                             >
                                 {icons.map((icon, i) => (
-                                    <motion.a
-                                        key={icon}
-                                        href={iconLinks[icon]}
-                                        target="_blank" rel="noreferrer"
-                                        aria-label={icon}
-                                        className={`comic-btn w-10 h-10 sm:w-13 sm:h-13 shrink-0 flex items-center justify-center !rounded-xl ${tileColors[i % tileColors.length]}`}
-                                        whileHover={{ scale: 1.18, rotate: i % 2 ? 8 : -8, y: -4 }}
-                                        transition={{ type: "spring", stiffness: 400, damping: 14 }}
-                                    >
-                                        <StackIcon name={icon} className="w-5 h-5 sm:w-7 sm:h-7" />
-                                    </motion.a>
+                                    <div key={icon} className="flex shrink-0 flex-col items-center gap-1">
+                                        <motion.a
+                                            href={iconLinks[icon]}
+                                            target="_blank" rel="noreferrer"
+                                            aria-label={iconLabels[icon]}
+                                            className="comic-btn bg-[#ffffff] w-10 h-10 sm:w-13 sm:h-13 shrink-0 flex items-center justify-center !rounded-xl"
+                                            whileHover={{ scale: 1.18, rotate: i % 2 ? 8 : -8, y: -4 }}
+                                            transition={{ type: "spring", stiffness: 400, damping: 14 }}
+                                        >
+                                            <StackIcon name={icon} className="w-5 h-5 sm:w-7 sm:h-7" />
+                                        </motion.a>
+                                        <span className="text-[10px] sm:text-xs font-semibold whitespace-nowrap text-white">
+                                            {iconLabels[icon]}
+                                        </span>
+                                    </div>
                                 ))}
                             </motion.div>
                         </div>
-                        <p className="solid-bg text-xs font-bold text-black bg-white/80 p-1 rounded-full">← drag to explore →</p>
+                        <p className="solid-bg text-xs font-bold p-1 rounded-full">← drag to explore →</p>
                     </motion.div>
                 </div>
             </motion.section>

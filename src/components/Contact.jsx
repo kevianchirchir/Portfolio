@@ -6,10 +6,10 @@ import { motion } from "motion/react"
 const empty = { name: "", email: "", message: "" }
 
 const messages = {
-    sending: { text: "Sending… ", style: "bg-[#fff0a8]" },
-    sent: { text: "Message sent! Thanks! ", style: "bg-[#c4f5e6]" },
-    error: { text: "Oops, that didn't send. Please try again.", style: "bg-[#ffc9c9]" },
-    missing: { text: "Please fill in all three boxes.", style: "bg-[#ffc9c9]" },
+    sending: { text: "Sending… " },
+    sent: { text: "Message sent! Thanks! " },
+    error: { text: "Oops, that didn't send. Please try again." },
+    missing: { text: "Please fill in all three boxes." },
 }
 
 function Contact() {
@@ -44,14 +44,14 @@ function Contact() {
 
                 <form
                     onSubmit={handleSubmit}
-                    className="keep-colors relative flex flex-col gap-3 text-black flex-1 p-4 sm:p-5
-                        bg-[#ffd1ec] border-[3px] border-[#1a1033] rounded-2xl
-                        shadow-[4px_4px_0_#1a1033]"
+                    className="relative flex flex-col gap-3 text-white flex-1 p-4 sm:p-5
+                        bg-[#291344] border-[3px] border-[#0b0418] rounded-2xl
+                        shadow-[4px_4px_0_#0b0418]"
                 >
                     
 
-                    <h2 className="text-xl text-black sm:text-2xl lg:text-3xl font-bold leading-tight">
-                        Let's work <span className="bg-[#d4bff5] px-2 rounded-lg border-2 border-[#1a1033] inline-block -rotate-2">together!</span>
+                    <h2 className="text-xl text-white sm:text-2xl lg:text-3xl font-bold leading-tight">
+                        Let's work <span className="bg-[#1a0b33] px-2 rounded-lg border-2 border-[#0b0418] inline-block -rotate-2">together!</span>
                     </h2>
 
                     <input value={form.name} onChange={update("name")} placeholder="Your name" aria-label="Your name" className="comic-input" />
@@ -61,13 +61,13 @@ function Contact() {
                     <button
                         type="submit"
                         disabled={status === "sending"}
-                        className="comic-btn w-full py-2 text-lg bg-[#7ee8c7] cursor-pointer"
+                        className="comic-btn w-full py-2 text-lg cursor-pointer"
                     >
                         Send message 
                     </button>
 
                     {status && (
-                        <p role="status" className={`text-xs text-center border-2 border-[#1a1033] rounded-full py-1 ${messages[status].style}`}>
+                        <p role="status" className="text-xs text-center border-2 border-[#0b0418] rounded-full py-1 bg-[#1a0b33]">
                             {messages[status].text}
                         </p>
                     )}
@@ -79,7 +79,7 @@ function Contact() {
                     transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                     className="flex flex-row md:flex-col justify-between md:justify-center gap-3 md:gap-4 md:w-52 text-sm"
                 >
-                    <div className="solid-bg text-black bg-[#cfeaff] border-[3px] border-[#1a1033] rounded-xl p-2.5 shadow-[3px_3px_0_#1a1033] -rotate-1">
+                    <div className="solid-bg border-[3px] border-[#0b0418] rounded-xl p-2.5 shadow-[3px_3px_0_#0b0418] -rotate-1">
                         <p className="text-xs">Reply time</p>
                         <p className="font-bold flex items-center gap-1">
                             Within 24 hours <HappyBeaming className="inline" />
