@@ -2,7 +2,7 @@ import { motion } from "motion/react"
 
 const buttons = ["Home", "Projects", "About", "Contact"]
 
-function Header() {
+function Header({ currentPage }) {
     return (
         <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-3 sm:px-4">
             <motion.nav
@@ -19,8 +19,10 @@ function Header() {
                                 type="button"
                                 whileHover={{ y: -1 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="cursor-pointer rounded-full px-2.5 py-2.5 text-base font-medium text-stone-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:px-6 sm:py-3 sm:text-lg"
-                            >
+                                className={`cursor-pointer rounded-full px-2.5 py-2.5 text-base font-medium transition-colors
+                                            ${currentPage === button.toLowerCase() ? "bg-white/15 text-white" : "text-stone-300 hover:bg-white/10 hover:text-white"}
+                                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300
+                                            sm:px-6 sm:py-3 sm:text-lg`}>
                                 {button}
                             </motion.button>
                         </li>

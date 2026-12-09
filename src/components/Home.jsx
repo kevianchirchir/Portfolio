@@ -1,17 +1,70 @@
 
 import { motion } from "motion/react"
 import { Link } from "react-router-dom"
+import StackIcon from "tech-stack-icons";
+
 
 const techStack = [
-    "JavaScript",
-    "HTML",
-    "CSS",
-    "React",
-    "Vite",
-    "Tailwind CSS",
-    "React Router",
-    "Motion",
-]
+    {
+        name: "Python",
+        img: <StackIcon name="python" />
+    },
+    {
+        name: "React",
+        img: <StackIcon name="react" className="size-full" />
+    },
+    {
+        name: "C#",
+        img: <StackIcon name="c#" />
+    },
+
+    {
+        name: "SQLite",
+        img: <StackIcon name="sqlite" />
+    },
+    {
+        name: "mySQL",
+        img: <StackIcon name="mysql" className="bg-white/30 p-2 rounded" />
+    },
+    {
+        name: "JavaScript",
+        img: <StackIcon name="js" />
+    },
+    {
+        name: "HTML",
+        img: <StackIcon name="html5" />
+    },
+    {
+        name: "CSS",
+        img: <StackIcon name="css3" />
+    },
+
+    {
+        name: "Vite",
+        img: <StackIcon name="vitejs" />
+    },
+    {
+        name: "Tailwind CSS",
+        img: <StackIcon name="tailwindcss" />
+    },
+    {
+        name: "React Router",
+        img: <StackIcon name="reactrouter" />
+    },
+    {
+        name: "Motion",
+        img: <StackIcon name="motion" />
+    },
+    {
+        name: "Electron",
+        img: <StackIcon name="electron" />
+    },
+    {
+        name: "Azure",
+        img: <StackIcon name="azure" />
+    }
+
+];
 
 function Home() {
     return (
@@ -92,6 +145,8 @@ function Home() {
                     </motion.span>
                 </motion.a>
             </section>
+
+            {/*SECOND CARD: Tech Stack*/}
             <section
                 id="tech-stack"
                 className="flex min-h-screen snap-start snap-always scroll-mt-28 items-center justify-center px-5 py-20"
@@ -106,16 +161,26 @@ function Home() {
                     <h2 className="modern text-center text-4xl text-shadow-lg text-shadow-black/40 sm:text-5xl">
                         My Tech Stack
                     </h2>
-                    <p className="mt-4 text-center text-white/80">
-                        Tools I use to build modern web experiences.
-                    </p>
                     <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                         {techStack.map((technology) => (
                             <li
-                                key={technology}
+                                key={technology.name}
                                 className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 text-center font-medium shadow-lg shadow-black/20"
                             >
-                                {technology}
+                                {technology.img && (
+                                    <div className="mx-auto mb-3 flex size-10 items-center justify-center">
+                                        {typeof technology.img === "string" ? (
+                                            <img
+                                                src={technology.img}
+                                                alt=""
+                                                className="size-full object-contain"
+                                            />
+                                        ) : (
+                                            technology.img
+                                        )}
+                                    </div>
+                                )}
+                                <span>{technology.name}</span>
                             </li>
                         ))}
                     </ul>
