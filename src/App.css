@@ -27,3 +27,19 @@
 .fancy {
   font-family: "Priestacy", cursive;
 }
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.stone-taupe-background {
+  background:
+    radial-gradient(ellipse at 18% 14%, rgb(224 194 160 / 0.22), transparent 45%),
+    radial-gradient(ellipse at 86% 88%, rgb(39 31 25 / 0.2), transparent 50%),
+    linear-gradient(135deg, #786a5d 0%, #68594d 48%, #51463e 100%);
+}
