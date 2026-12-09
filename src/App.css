@@ -19,14 +19,11 @@
 
 
 
-.font-priestacy {
-  font-family: "Priestacy", cursive;
-}
-
-.font-runiga {
-  font-family: "Runiga", sans-serif;
-}
 
 .modern {
   font-family: "Moralana", sans-serif;
+}
+
+.fancy {
+  font-family: "Priestacy", cursive;
 }

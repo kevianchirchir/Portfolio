@@ -10,14 +10,15 @@ export default function App() {
   return (
     <>
 
-      <Header className="sticky top-0 z-50" />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-
-      </Routes>
+      <Header />
+      <main className="pt-24 sm:pt-28">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
     </>
   )
 }
