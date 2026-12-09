@@ -11,7 +11,7 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <>
+    <div className="stone-taupe-background hide-scrollbar">
       <Header />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
@@ -30,7 +30,7 @@ export default function App() {
           </Routes>
         </motion.main>
       </AnimatePresence>
-    </>
+    </div>
   )
 }
 

@@ -1,7 +1,5 @@
 export default function Projects(){
     return(
-        <>
-        
-        npm list react-router-dom</>
+        <div className="stone-taupe-background min-h-screen w-full" />
     )
 }
