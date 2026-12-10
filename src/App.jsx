@@ -198,7 +198,7 @@ export default function App() {
         className="hide-scrollbar app-viewport relative z-10 flex w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth focus-visible:outline-none"
       >
         <Home onNavigate={navigateToSection} />
-        <Projects />
+        <Projects onNavigate={navigateToSection} />
         <About />
         <Contact />
       </main>

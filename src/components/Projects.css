@@ -27,6 +27,10 @@
   @apply relative mx-auto max-w-[86rem];
 }
 
+.projects-scroll-cue {
+  @apply hidden;
+}
+
 .projects-slider {
   @apply flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-4 pb-8;
   padding-left: max(2rem, calc((100vw - 76rem) / 2));
@@ -212,7 +216,11 @@
   }
 
   .project-card {
-    flex-basis: min(50vw, 13rem);
+    flex-basis: min(65vw, 14rem, 42dvh);
+  }
+
+  .projects-scroll-cue {
+    @apply relative z-[4] mx-auto mt-4 mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-stone-950/40 px-4 py-2 text-xs font-medium text-white/85 no-underline shadow-lg backdrop-blur-md;
   }
 
   .slider-arrow {
@@ -245,6 +253,28 @@
 
   .project-github-link {
     @apply mt-[1.4rem];
+  }
+}
+
+@media (max-width: 640px) and (max-height: 520px) {
+  .projects-page {
+    @apply pt-12 pb-0;
+  }
+
+  .projects-heading {
+    @apply mt-2 mb-2;
+  }
+
+  .projects-slider {
+    @apply pt-0 pb-0;
+  }
+
+  .project-card {
+    flex-basis: min(60vw, 12rem, 35dvh);
+  }
+
+  .projects-scroll-cue {
+    @apply mt-1 mb-2 py-1;
   }
 }
 

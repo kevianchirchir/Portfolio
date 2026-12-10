@@ -16,7 +16,7 @@ const projects = [
   },
 ]
 
-export default function Projects() {
+export default function Projects({ onNavigate }) {
   const sliderRef = useRef(null)
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
@@ -65,10 +65,8 @@ export default function Projects() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: "easeOut" }}
       >
-        <h1 className="fancy ">My Projects</h1>
-        <p className="projects-intro">
-          Take a closer look at what I&apos;ve been working on.
-        </p>
+        <h1 className="fancy">My Projects</h1>
+
       </motion.div>
 
       <motion.div
@@ -131,6 +129,15 @@ export default function Projects() {
           <span aria-hidden="true">›</span>
         </button>
       </motion.div>
+
+      <a
+        className="projects-scroll-cue"
+        href="#about"
+        onClick={(event) => onNavigate(event, "about")}
+      >
+        Swipe left or tap to continue
+        <span aria-hidden="true">→</span>
+      </a>
 
       {createPortal(
         <AnimatePresence>
