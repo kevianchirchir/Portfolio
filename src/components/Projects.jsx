@@ -1,5 +1,253 @@
-export default function Projects(){
-    return(
-        <div className="stone-taupe-background min-h-screen w-full" />
-    )
+import { AnimatePresence, motion } from "motion/react"
+import { createPortal } from "react-dom"
+import { useEffect, useRef, useState } from "react"
+import ParallaxSection from "./ParallaxSection.jsx"
+import "./Projects.css"
+
+const projects = [
+  {
+    name: "Spotless",
+    images: ["/spotless.png"],
+    description:
+      "A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.",
+    technologies: ["React", "Python"],
+    githubUrl: "https://github.com/kevianchirchir/spotless",
+    isComplete: false,
+  },
+]
+
+export default function Projects({ scrollRef }) {
+  const sliderRef = useRef(null)
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [activeImage, setActiveImage] = useState(0)
+
+  useEffect(() => {
+    if (selectedProject === null) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedProject(null)
+      if (event.key === "ArrowLeft") {
+        setActiveImage((current) =>
+          (current - 1 + selectedProject.images.length) % selectedProject.images.length,
+        )
+      }
+      if (event.key === "ArrowRight") {
+        setActiveImage((current) => (current + 1) % selectedProject.images.length)
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [selectedProject])
+
+  const scrollSlider = (direction) => {
+    if (!sliderRef.current) return
+    sliderRef.current.scrollBy({
+      left: direction * sliderRef.current.clientWidth * 0.8,
+      behavior: "smooth",
+    })
+  }
+
+  const openProject = (project) => {
+    setActiveImage(0)
+    setSelectedProject(project)
+  }
+
+  return (
+    <ParallaxSection
+      id="projects"
+      scrollRef={scrollRef}
+      className="projects-page"
+    >
+      <motion.div
+        className="projects-heading"
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.65, ease: "easeOut" }}
+      >
+        <p className="projects-eyebrow">A few things I&apos;ve been building</p>
+        <h1 className="fancy">My Projects</h1>
+        <p className="projects-intro">
+          Take a closer look at what I&apos;ve been working on.
+        </p>
+      </motion.div>
+
+      <motion.div
+        className="projects-slider-wrap"
+        initial={{ opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, delay: 0.12, ease: "easeOut" }}
+      >
+        <button
+          className="slider-arrow slider-arrow-left"
+          type="button"
+          aria-label="Scroll projects left"
+          onClick={() => scrollSlider(-1)}
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+
+        <div className="projects-slider hide-scrollbar" ref={sliderRef}>
+          {projects.map((project, index) => (
+            <motion.button
+              key={project.name}
+              className="project-card"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              type="button"
+              onClick={() => openProject(project)}
+              whileHover={{ y: -7, scale: 1.025 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.45, delay: index * 0.1, ease: "easeOut" }}
+              aria-label={`View details for ${project.name}`}
+            >
+              <img
+                className="project-card-image"
+                src={project.images[0]}
+                alt={`${project.name} project preview`}
+              />
+              <span className="project-card-shade" aria-hidden="true" />
+              <span
+                className={`project-status ${project.isComplete ? "is-complete" : "is-progress"}`}
+              >
+                <span className="project-status-dot" aria-hidden="true" />
+                {project.isComplete ? "Complete" : "In progress"}
+              </span>
+              <span className="project-card-caption">
+                <span className="project-card-title">{project.name}</span>
+                <span className="project-card-hint">View project <span aria-hidden="true">↗</span></span>
+              </span>
+            </motion.button>
+          ))}
+        </div>
+
+        <button
+          className="slider-arrow slider-arrow-right"
+          type="button"
+          aria-label="Scroll projects right"
+          onClick={() => scrollSlider(1)}
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </motion.div>
+
+      {createPortal(
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div
+              className="project-modal-backdrop"
+              role="presentation"
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setSelectedProject(null)
+              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <motion.section
+                className="project-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
+                initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+              >
+              <button
+                className="project-modal-close"
+                type="button"
+                aria-label="Close project details"
+                onClick={() => setSelectedProject(null)}
+              >
+                ×
+              </button>
+
+              <div className="project-modal-gallery">
+                <img
+                  className="project-modal-image"
+                  src={selectedProject.images[activeImage]}
+                  alt={`${selectedProject.name} preview ${activeImage + 1}`}
+                />
+                {selectedProject.images.length > 1 && (
+                  <>
+                    <button
+                      className="gallery-arrow gallery-arrow-left"
+                      type="button"
+                      aria-label="Previous project photo"
+                      onClick={() =>
+                        setActiveImage(
+                          (activeImage - 1 + selectedProject.images.length) %
+                            selectedProject.images.length,
+                        )
+                      }
+                    >
+                      ‹
+                    </button>
+                    <button
+                      className="gallery-arrow gallery-arrow-right"
+                      type="button"
+                      aria-label="Next project photo"
+                      onClick={() =>
+                        setActiveImage((activeImage + 1) % selectedProject.images.length)
+                      }
+                    >
+                      ›
+                    </button>
+                    <span className="gallery-count">
+                      {activeImage + 1} / {selectedProject.images.length}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              <div className="project-modal-details">
+                <div className="project-modal-topline">
+                  <span
+                    className={`project-status ${selectedProject.isComplete ? "is-complete" : "is-progress"}`}
+                  >
+                    <span className="project-status-dot" aria-hidden="true" />
+                    {selectedProject.isComplete ? "Complete" : "In progress"}
+                  </span>
+                  {selectedProject.images.length > 1 && (
+                    <span className="project-photo-total">
+                      {selectedProject.images.length} photos
+                    </span>
+                  )}
+                </div>
+                <h2 id="project-modal-title" className="modern">
+                  {selectedProject.name}
+                </h2>
+                <p className="project-modal-description">{selectedProject.description}</p>
+
+                <div className="project-technologies">
+                  {selectedProject.technologies.map((technology) => (
+                    <span className="project-tech-tag" key={technology}>
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  className="project-github-link"
+                  href={selectedProject.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <img src="/github.png" alt="" />
+                  View on GitHub
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              </motion.section>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
+    </ParallaxSection>
+  )
 }

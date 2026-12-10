@@ -43,3 +43,13 @@
     radial-gradient(ellipse at 86% 88%, rgb(39 31 25 / 0.2), transparent 50%),
     linear-gradient(135deg, #786a5d 0%, #68594d 48%, #51463e 100%);
 }
+
+.parallax-section {
+  background-size: 150% 100%, 150% 100%, cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
