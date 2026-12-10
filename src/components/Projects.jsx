@@ -7,9 +7,17 @@ import "./Projects.css"
 const projects = [
   {
     name: "Spotless",
-    images: ["/spotless.png"],
+    images: ["/spotless.png", "/spotless_p2.png" ],
     description:
       "A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.",
+    technologies: ["React", "Python"],
+    githubUrl: "https://github.com/kevianchirchir/spotless",
+    isComplete: false,
+  },
+  {
+    name: "Volt System Monitor",
+    images: ["/volt.png", "/volt_p2.png"],
+    description: "Volt is a desktop system monitoring application designed to make tracking your PC's performance simple, accessible, and visually appealing Monitor your hardware in real time, explore system statistics, and keep an eye on the resources powering your machine — all from one centralized dashboard. ",
     technologies: ["React", "Python"],
     githubUrl: "https://github.com/kevianchirchir/spotless",
     isComplete: false,
@@ -20,24 +28,28 @@ export default function Projects({ onNavigate }) {
   const sliderRef = useRef(null)
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
+  const [slideDirection, setSlideDirection] = useState(1)
 
   useEffect(() => {
     if (selectedProject === null) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") setSelectedProject(null)
-      if (event.key === "ArrowLeft") {
-        setActiveImage((current) =>
-          (current - 1 + selectedProject.images.length) % selectedProject.images.length,
-        )
-      }
-      if (event.key === "ArrowRight") {
-        setActiveImage((current) => (current + 1) % selectedProject.images.length)
-      }
     }
 
     document.addEventListener("keydown", handleKeyDown)
     return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [selectedProject])
+
+  useEffect(() => {
+    if (selectedProject === null || selectedProject.images.length < 2) return undefined
+
+    const interval = window.setInterval(() => {
+      setSlideDirection(1)
+      setActiveImage((current) => (current + 1) % selectedProject.images.length)
+    }, 2500)
+
+    return () => window.clearInterval(interval)
   }, [selectedProject])
 
   const scrollSlider = (direction) => {
@@ -172,39 +184,44 @@ export default function Projects({ onNavigate }) {
               </button>
 
               <div className="project-modal-gallery">
-                <img
-                  className="project-modal-image"
-                  src={selectedProject.images[activeImage]}
-                  alt={`${selectedProject.name} preview ${activeImage + 1}`}
-                />
+                <AnimatePresence initial={false} mode="popLayout" custom={slideDirection}>
+                  <motion.img
+                    key={selectedProject.images[activeImage]}
+                    className="project-modal-image"
+                    src={selectedProject.images[activeImage]}
+                    alt={`${selectedProject.name} preview ${activeImage + 1}`}
+                    initial={{ x: `${slideDirection * 100}%` }}
+                    animate={{ x: "0%" }}
+                    exit={{ x: `${slideDirection * -100}%` }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </AnimatePresence>
                 {selectedProject.images.length > 1 && (
                   <>
-                    <button
-                      className="gallery-arrow gallery-arrow-left"
-                      type="button"
-                      aria-label="Previous project photo"
-                      onClick={() =>
-                        setActiveImage(
-                          (activeImage - 1 + selectedProject.images.length) %
-                            selectedProject.images.length,
-                        )
-                      }
+                    <svg
+                      key={activeImage}
+                      className="gallery-progress"
+                      aria-hidden="true"
+                      viewBox="0 0 36 36"
                     >
-                      ‹
-                    </button>
-                    <button
-                      className="gallery-arrow gallery-arrow-right"
-                      type="button"
-                      aria-label="Next project photo"
-                      onClick={() =>
-                        setActiveImage((activeImage + 1) % selectedProject.images.length)
-                      }
-                    >
-                      ›
-                    </button>
-                    <span className="gallery-count">
-                      {activeImage + 1} / {selectedProject.images.length}
-                    </span>
+                      <circle className="gallery-progress-track" cx="18" cy="18" r="15" />
+                      <circle className="gallery-progress-ring" cx="18" cy="18" r="15" />
+                    </svg>
+                    <div className="gallery-dots" aria-label="Choose project photo">
+                      {selectedProject.images.map((image, index) => (
+                        <button
+                          key={image}
+                          className={`gallery-dot ${index === activeImage ? "is-active" : ""}`}
+                          type="button"
+                          aria-label={`Show project photo ${index + 1}`}
+                          aria-current={index === activeImage ? "true" : undefined}
+                          onClick={() => {
+                            setSlideDirection(index >= activeImage ? 1 : -1)
+                            setActiveImage(index)
+                          }}
+                        />
+                      ))}
+                    </div>
                   </>
                 )}
               </div>

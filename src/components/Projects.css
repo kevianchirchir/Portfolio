@@ -44,7 +44,7 @@
 
 .project-card:focus-visible,
 .slider-arrow:focus-visible,
-.gallery-arrow:focus-visible,
+.gallery-dot:focus-visible,
 .project-modal-close:focus-visible,
 .project-github-link:focus-visible {
   @apply outline-3 outline-offset-[3px] outline-[#f4d7a2];
@@ -128,23 +128,51 @@
 }
 
 .project-modal-image {
-  @apply absolute inset-0 object-contain;
+  @apply absolute inset-0 object-cover;
 }
 
-.gallery-arrow {
-  @apply absolute top-1/2 grid h-[2.4rem] w-[2.4rem] -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/25 bg-[rgb(20_18_16_/_0.75)] text-[1.8rem] leading-none text-white;
+.gallery-dots {
+  @apply absolute right-0 bottom-[0.85rem] left-0 z-[3] flex justify-center gap-[0.45rem];
 }
 
-.gallery-arrow-left {
-  @apply left-3;
+.gallery-progress {
+  @apply absolute top-[0.85rem] right-[0.85rem] z-[3] h-9 w-9 -rotate-90;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
 }
 
-.gallery-arrow-right {
-  @apply right-3;
+.gallery-progress-track,
+.gallery-progress-ring {
+  fill: rgb(20 18 16 / 0.72);
+  stroke-width: 2.5;
 }
 
-.gallery-count {
-  @apply absolute right-[0.85rem] bottom-[0.85rem] rounded-full bg-[rgb(15_13_12_/_0.75)] px-[0.65rem] py-[0.35rem] text-[0.8rem];
+.gallery-progress-track {
+  stroke: rgb(255 255 255 / 0.25);
+}
+
+.gallery-progress-ring {
+  stroke: rgb(255 255 255 / 0.95);
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  stroke-dashoffset: 0;
+  animation: gallery-progress-countdown 2.5s linear forwards;
+}
+
+@keyframes gallery-progress-countdown {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 94.25;
+  }
+}
+
+.gallery-dot {
+  @apply h-[0.58rem] w-[0.58rem] cursor-pointer rounded-full border border-white/60 bg-white/45 p-0 shadow-[0_2px_8px_rgb(0_0_0_/_0.35)] transition-all duration-200;
+}
+
+.gallery-dot.is-active {
+  @apply w-[1.35rem] border-white bg-white;
 }
 
 .project-modal-details {
