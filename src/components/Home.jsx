@@ -61,6 +61,14 @@ const techStack = [
     name: "Azure",
     img: <StackIcon name="azure" />,
   },
+  {
+    name: "GitHub",
+    img: <StackIcon name="github" />,
+  },
+  {
+    name: "Git",
+    img: <StackIcon name="git" />
+  }
 ];
 
 function Home({ onNavigate }) {
