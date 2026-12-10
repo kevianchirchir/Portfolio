@@ -16,24 +16,21 @@ export default function Contact() {
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         <p className="modern text-xs font-semibold tracking-[0.22em] text-white/70 uppercase sm:text-sm">
-          Have a project in mind?
+          Want to collaborate?  
         </p>
-        <h2         className="fancy mt-3 text-5xl leading-tight text-shadow-lg text-shadow-black/30 sm:mt-4 sm:text-8xl">
-          Let&apos;s connect
+        <h2 className="fancy mt-3 text-5xl leading-tight text-shadow-lg text-shadow-black/30 sm:mt-4 sm:text-8xl">
+          Let's connect
         </h2>
         <p className="modern mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-10 sm:text-2xl">
-          I&apos;d love to hear what you&apos;re working on. Drop me a message and
-          let&apos;s make something meaningful.
+          Drop me a message and let's make something meaningful.
         </p>
 
         <motion.a
           href="mailto:kevianchirchirbiz@gmail.com"
-          className="mt-6 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-stone-950 shadow-xl shadow-black/20 transition-colors hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-9 sm:px-7 sm:py-4 sm:text-base"
+          className="mt-6 inline-flex items-center gap-3 rounded-full bg-taupe-600 text-white px-5 py-3 text-sm font-semibold shadow-xl shadow-black/20 transition-colors hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-9 sm:px-7 sm:py-4 sm:text-base"
           whileHover={{ y: -3 }}
-          whileTap={{ scale: 0.97 }}
-        >
-          Say hello
-          <span aria-hidden="true">↗</span>
+          whileTap={{ scale: 0.97 }} >
+          Say hi :D
         </motion.a>
 
         <div className="mt-6 flex items-center gap-3 sm:mt-8 sm:gap-4">

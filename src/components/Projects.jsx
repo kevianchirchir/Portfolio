@@ -10,15 +10,15 @@ const projects = [
     images: ["/spotless.png", "/spotless_p2.png" ],
     description:
       "A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.",
-    technologies: ["React", "Python"],
+    technologies: ["React", "Python", "PyWebView", "Spotify Playback SDK"],
     githubUrl: "https://github.com/kevianchirchir/spotless",
     isComplete: false,
   },
   {
     name: "Volt System Monitor",
-    images: ["/volt.png", "/volt_p2.png"],
+    images: ["/volt.gif", "/volt_p2.png"],
     description: "Volt is a desktop system monitoring application designed to make tracking your PC's performance simple, accessible, and visually appealing Monitor your hardware in real time, explore system statistics, and keep an eye on the resources powering your machine — all from one centralized dashboard. ",
-    technologies: ["React", "Python"],
+    technologies: ["React", "Python", "PyWebView", "psutil", "nvidia"],
     githubUrl: "https://github.com/kevianchirchir/spotless",
     isComplete: false,
   },
@@ -29,6 +29,7 @@ export default function Projects({ onNavigate }) {
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
   const [slideDirection, setSlideDirection] = useState(1)
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false)
 
   useEffect(() => {
     if (selectedProject === null) return undefined
@@ -42,7 +43,7 @@ export default function Projects({ onNavigate }) {
   }, [selectedProject])
 
   useEffect(() => {
-    if (selectedProject === null || selectedProject.images.length < 2) return undefined
+    if (selectedProject === null || selectedProject.images.length < 2 || isGalleryPaused) return undefined
 
     const interval = window.setInterval(() => {
       setSlideDirection(1)
@@ -50,7 +51,7 @@ export default function Projects({ onNavigate }) {
     }, 2500)
 
     return () => window.clearInterval(interval)
-  }, [selectedProject])
+  }, [selectedProject, isGalleryPaused])
 
   const scrollSlider = (direction) => {
     if (!sliderRef.current) return
@@ -62,6 +63,7 @@ export default function Projects({ onNavigate }) {
 
   const openProject = (project) => {
     setActiveImage(0)
+    setIsGalleryPaused(false)
     setSelectedProject(project)
   }
 
@@ -77,7 +79,7 @@ export default function Projects({ onNavigate }) {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: "easeOut" }}
       >
-        <h1 className="fancy">My Projects</h1>
+        <h1 className="fancy text-5xl text-shadow-lg text-shadow-black/40 sm:text-8xl">My Projects</h1>
 
       </motion.div>
 
@@ -198,15 +200,30 @@ export default function Projects({ onNavigate }) {
                 </AnimatePresence>
                 {selectedProject.images.length > 1 && (
                   <>
-                    <svg
-                      key={activeImage}
-                      className="gallery-progress"
-                      aria-hidden="true"
-                      viewBox="0 0 36 36"
-                    >
-                      <circle className="gallery-progress-track" cx="18" cy="18" r="15" />
-                      <circle className="gallery-progress-ring" cx="18" cy="18" r="15" />
-                    </svg>
+                    <div className="gallery-controls">
+                      <svg
+                        key={activeImage}
+                        className={`gallery-progress ${isGalleryPaused ? "is-paused" : ""}`}
+                        aria-hidden="true"
+                        viewBox="0 0 36 36"
+                      >
+                        <circle className="gallery-progress-track" cx="18" cy="18" r="15" />
+                        <circle className="gallery-progress-ring" cx="18" cy="18" r="15" />
+                      </svg>
+                      <button
+                        className="gallery-pause-button"
+                        type="button"
+                        aria-label={isGalleryPaused ? "Resume automatic image scrolling" : "Pause automatic image scrolling"}
+                        aria-pressed={isGalleryPaused}
+                        onClick={() => setIsGalleryPaused((paused) => !paused)}
+                      >
+                        {isGalleryPaused ? (
+                          <span aria-hidden="true" className="gallery-play-icon" />
+                        ) : (
+                          <span aria-hidden="true" className="gallery-pause-icon" />
+                        )}
+                      </button>
+                    </div>
                     <div className="gallery-dots" aria-label="Choose project photo">
                       {selectedProject.images.map((image, index) => (
                         <button

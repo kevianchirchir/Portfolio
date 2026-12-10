@@ -45,6 +45,7 @@
 .project-card:focus-visible,
 .slider-arrow:focus-visible,
 .gallery-dot:focus-visible,
+.gallery-pause-button:focus-visible,
 .project-modal-close:focus-visible,
 .project-github-link:focus-visible {
   @apply outline-3 outline-offset-[3px] outline-[#f4d7a2];
@@ -135,8 +136,12 @@
   @apply absolute right-0 bottom-[0.85rem] left-0 z-[3] flex justify-center gap-[0.45rem];
 }
 
+.gallery-controls {
+  @apply absolute top-[0.85rem] right-[0.85rem] z-[3] flex items-center gap-2;
+}
+
 .gallery-progress {
-  @apply absolute top-[0.85rem] right-[0.85rem] z-[3] h-9 w-9 -rotate-90;
+  @apply h-9 w-9 -rotate-90;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
 }
 
@@ -156,6 +161,27 @@
   stroke-dasharray: 94.25;
   stroke-dashoffset: 0;
   animation: gallery-progress-countdown 2.5s linear forwards;
+}
+
+.gallery-progress.is-paused .gallery-progress-ring {
+  animation-play-state: paused;
+}
+
+.gallery-pause-button {
+  @apply grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/25 bg-[rgb(20_18_16_/_0.72)] p-0 text-white shadow-[0_2px_8px_rgb(0_0_0_/_0.35)] backdrop-blur-sm;
+}
+
+.gallery-pause-icon {
+  @apply block h-[0.85rem] w-[0.55rem] border-y-0 border-l-0 border-r-[0.18rem] border-solid border-white;
+  box-shadow: -0.37rem 0 0 -0.01rem white;
+}
+
+.gallery-play-icon {
+  @apply block h-0 w-0;
+  border-top: 0.38rem solid transparent;
+  border-bottom: 0.38rem solid transparent;
+  border-left: 0.58rem solid white;
+  margin-left: 0.08rem;
 }
 
 @keyframes gallery-progress-countdown {
