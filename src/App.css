@@ -38,11 +38,14 @@
 }
 
 .stone-taupe-background {
+  background-color: #68594d;
   background:
     radial-gradient(ellipse at 18% 14%, rgb(224 194 160 / 0.22), transparent 45%),
     radial-gradient(ellipse at 86% 88%, rgb(39 31 25 / 0.2), transparent 50%),
     linear-gradient(135deg, #786a5d 0%, #68594d 48%, #51463e 100%);
-  background-size: 150% 100%, 150% 100%, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

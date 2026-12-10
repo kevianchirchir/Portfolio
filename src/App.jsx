@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef } from "react"
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 
 import Header from "./components/Header.jsx"
 import Home from "./components/Home.jsx"
@@ -10,16 +9,6 @@ import Contact from "./components/Contact.jsx"
 export default function App() {
   const appRef = useRef(null)
   const scrollRef = useRef(null)
-  const prefersReducedMotion = useReducedMotion()
-  const { scrollXProgress } = useScroll({
-    container: scrollRef,
-    axis: "x",
-  })
-  const backgroundPositionX = useTransform(
-    scrollXProgress,
-    [0, 1],
-    prefersReducedMotion ? ["50%", "50%"] : ["-8%", "8%"],
-  )
 
   const scrollToSection = useCallback((id) => {
     const container = scrollRef.current
@@ -126,10 +115,9 @@ export default function App() {
   }, [scrollToSection])
 
   return (
-    <motion.div
+    <div
       ref={appRef}
       className="stone-taupe-background relative h-screen w-screen overflow-hidden text-white"
-      style={{ backgroundPositionX }}
     >
       <Header scrollRef={scrollRef} onNavigate={navigateToSection} />
       <main
@@ -144,7 +132,7 @@ export default function App() {
         <About scrollRef={scrollRef} />
         <Contact scrollRef={scrollRef} />
       </main>
-    </motion.div>
+    </div>
   )
 }
 
