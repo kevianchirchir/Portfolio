@@ -1,60 +1,66 @@
-Kevian Chirchir — Developer Portfolio
+
+# Kevian Chirchir — Developer Portfolio
 
 A personal portfolio showcasing my projects, technical skills, and journey as a Computer Programming and Analysis student at Fanshawe College.
 
-Built to showcase the things I create, the technologies I work with, and my growth as a software developer.
+Built to highlight the things I create, the technologies I work with, and my growth as a software developer.
 
-Tech Stack
+## Tech Stack
 
-Frontend: React, JavaScript, HTML, CSS
+- **Frontend:** React, JavaScript, HTML, CSS
+- **Styling:** Tailwind CSS
+- **Build Tool:** Vite
+- **Routing:** React Router
+- **Animations:** Motion
 
-Styling: Tailwind CSS
+## Features
 
-Build Tool: Vite
+- Personal introduction and developer profile
+- Project showcase with descriptions and technologies used
+- Technical skills and tech stack overview
+- Contact section for professional inquiries
+- Animated UI elements and page transitions
+- Responsive design
 
-Routing: React Router
+## Getting Started
 
-Animations: Motion
+### Prerequisites
 
-Features
+- Node.js
+- npm
 
-Personal introduction and developer profile
+### Installation
 
-Project showcase with descriptions and technologies used
+1. Clone the repository:
 
-Technical skills and tech stack overview
+   ```bash
+   git clone https://github.com/kevianchirchir/YOUR-REPO-NAME.git
+   ```
 
-Contact section for professional inquiries
+2. Navigate to the project directory:
 
-Animated UI elements and page transitions
+   ```bash
+   cd YOUR-REPO-NAME
+   ```
 
-Getting Started
+3. Install dependencies:
 
-To run the project locally:
+   ```bash
+   npm install
+   ```
 
-Clone the repository:
+4. Start the development server:
 
-git clone https://github.com/kevianchirchir/YOUR-REPO-NAME.git
+   ```bash
+   npm run dev
+   ```
 
-Navigate into the project directory:
+## Author
 
-cd YOUR-REPO-NAME
+**Kevian Chirchir**
 
-Install dependencies:
-
-npm install
-
-Start the development server:
-
-npm run dev
-
-Author
-
-Kevian Chirchir
-
-Computer Programming and Analysis Student
+Computer Programming and Analysis Student  
 Fanshawe College
 
-GitHub: @kevianchirchir
-
-Portfolio: Live Website
+- [GitHub](https://github.com/kevianchirchir)
+- [Portfolio](YOUR-PORTFOLIO-URL)
