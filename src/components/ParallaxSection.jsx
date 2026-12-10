@@ -16,11 +16,6 @@ export default function ParallaxSection({
     axis: "x",
     offset: ["start end", "end start"],
   })
-  const backgroundPositionX = useTransform(
-    scrollXProgress,
-    [0, 1],
-    prefersReducedMotion ? ["50%", "50%"] : ["-8%", "8%"],
-  )
   const farDrift = useTransform(
     scrollXProgress,
     [0, 1],
@@ -36,18 +31,23 @@ export default function ParallaxSection({
     [0, 1],
     prefersReducedMotion ? [0, 0] : [-16, 16],
   )
+  const decorationOpacity = useTransform(
+    scrollXProgress,
+    [0, 0.35, 0.65, 1],
+    prefersReducedMotion ? [1, 1, 1, 1] : [0, 1, 1, 0],
+  )
 
   return (
     <motion.section
       ref={sectionRef}
       id={id}
       data-horizontal-panel
-      className={`parallax-section stone-taupe-background relative isolate h-screen w-screen shrink-0 snap-always snap-start overflow-x-hidden overflow-y-auto ${className}`}
-      style={{ backgroundPositionX }}
+      className={`relative isolate h-screen w-screen shrink-0 snap-always snap-start overflow-x-hidden overflow-y-auto ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        style={{ opacity: decorationOpacity }}
       >
         <motion.div
           className="absolute -top-[10%] -right-[12%] size-[min(42vw,34rem)] rounded-full border border-white/10 bg-[radial-gradient(circle_at_32%_32%,rgb(255_236_204_/_0.18),rgb(255_255_255_/_0.025)_52%,transparent_72%)] shadow-[inset_0_0_70px_rgb(255_255_255_/_0.04)]"

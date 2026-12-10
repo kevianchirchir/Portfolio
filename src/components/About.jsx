@@ -16,38 +16,7 @@ export default function About({ scrollRef }) {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
-        <div>
-          <p className="modern mb-3 text-xs font-semibold tracking-[0.22em] text-white/70 uppercase sm:text-sm">
-            A little about me
-          </p>
-          <h2 className="fancy text-6xl leading-tight text-shadow-lg text-shadow-black/30 sm:text-7xl">
-            Curious by nature.
-            <br />
-            Developer by craft.
-          </h2>
-        </div>
-
-        <div className="rounded-3xl border border-white/15 bg-stone-950/35 p-6 shadow-2xl shadow-black/20 backdrop-blur-md sm:p-9">
-          <p className="modern text-xl leading-relaxed text-white sm:text-2xl">
-            I&apos;m an aspiring full-stack software engineer creating innovative,
-            user-focused technical solutions.
-          </p>
-          <p className="mt-5 leading-relaxed text-white/75 sm:text-lg">
-            I enjoy learning new tools, solving practical problems, and bringing
-            thoughtful details together into a smooth experience.
-          </p>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-              <p className="text-sm text-white/60">Focus</p>
-              <p className="modern mt-1 text-lg text-white">Full-stack development</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-              <p className="text-sm text-white/60">Favorite tools</p>
-              <p className="modern mt-1 text-lg text-white">React &amp; Python</p>
-            </div>
-          </div>
-        </div>
+        
       </motion.div>
     </ParallaxSection>
   )

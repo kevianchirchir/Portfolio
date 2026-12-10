@@ -66,8 +66,7 @@ export default function Projects({ scrollRef }) {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: "easeOut" }}
       >
-        <p className="projects-eyebrow">A few things I&apos;ve been building</p>
-        <h1 className="fancy">My Projects</h1>
+        <h1 className="fancy ">My Projects</h1>
         <p className="projects-intro">
           Take a closer look at what I&apos;ve been working on.
         </p>
