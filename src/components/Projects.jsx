@@ -16,7 +16,7 @@ const projects = [
   },
 ]
 
-export default function Projects({ scrollRef }) {
+export default function Projects() {
   const sliderRef = useRef(null)
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
@@ -56,7 +56,6 @@ export default function Projects({ scrollRef }) {
   return (
     <ParallaxSection
       id="projects"
-      scrollRef={scrollRef}
       className="projects-page"
     >
       <motion.div

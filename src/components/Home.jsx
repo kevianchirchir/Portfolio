@@ -63,16 +63,15 @@ const techStack = [
   },
 ];
 
-function Home({ scrollRef, onNavigate }) {
+function Home({ onNavigate }) {
   return (
     <>
       <ParallaxSection
         id="home"
-        scrollRef={scrollRef}
-        contentClassName="items-center justify-center px-4 pt-20 text-center sm:pt-24"
+        contentClassName="items-center justify-center px-4 pt-14 text-center sm:pt-24"
       >
         <motion.h1
-          className="fancy text-8xl text-shadow-lg text-shadow-black/40"
+          className="fancy text-5xl text-shadow-lg text-shadow-black/40 sm:text-8xl"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -80,7 +79,7 @@ function Home({ scrollRef, onNavigate }) {
           Hello
         </motion.h1>
         <motion.h2
-          className="modern mt-10 text-5xl text-shadow-lg text-shadow-black/40"
+          className="modern mt-5 text-3xl text-shadow-lg text-shadow-black/40 sm:mt-10 sm:text-5xl"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.75, ease: "easeOut" }}
@@ -88,7 +87,7 @@ function Home({ scrollRef, onNavigate }) {
           I'm Kevian
         </motion.h2>
         <motion.p
-          className="modern mt-6 max-w-3xl px-6 text-center text-lg leading-relaxed text-white/90 text-shadow-sm text-shadow-black/30 sm:text-2xl"
+          className="modern mt-4 max-w-3xl px-4 text-center text-base leading-relaxed text-white/90 text-shadow-sm text-shadow-black/30 sm:mt-6 sm:px-6 sm:text-2xl"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.5, ease: "easeOut" }}
@@ -97,7 +96,7 @@ function Home({ scrollRef, onNavigate }) {
           user-focused technical solutions.
         </motion.p>
         <motion.div
-          className="mt-8 flex items-center gap-6"
+          className="mt-6 flex items-center gap-4 sm:mt-8 sm:gap-6"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 2.15, ease: "easeOut" }}
@@ -111,7 +110,7 @@ function Home({ scrollRef, onNavigate }) {
             <img
               src="/github.png"
               alt=""
-              className="size-12 rounded-xl bg-stone-800/75 p-2 shadow-lg shadow-black/40 transition-transform hover:scale-110 sm:size-14"
+              className="size-10 rounded-xl bg-stone-800/75 p-2 shadow-lg shadow-black/40 transition-transform hover:scale-110 sm:size-14"
             />
           </a>
           <a
@@ -123,13 +122,13 @@ function Home({ scrollRef, onNavigate }) {
             <img
               src="/linkedin.png"
               alt=""
-              className="size-12 rounded-xl bg-stone-800/75 p-2 shadow-lg shadow-black/40 transition-transform hover:scale-110 sm:size-14"
+              className="size-10 rounded-xl bg-stone-800/75 p-2 shadow-lg shadow-black/40 transition-transform hover:scale-110 sm:size-14"
             />
           </a>
           <a
             href="mailto:kevianchirchirbiz@gmail.com"
             aria-label="Email Kevian"
-            className="flex size-12 items-center justify-center rounded-xl bg-stone-800/75 p-2 text-white shadow-lg shadow-black/40 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:size-14"
+            className="flex size-10 items-center justify-center rounded-xl bg-stone-800/75 p-2 text-white shadow-lg shadow-black/40 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:size-14"
           >
             <svg
               aria-hidden="true"
@@ -150,7 +149,7 @@ function Home({ scrollRef, onNavigate }) {
           href="#tech-stack"
           onClick={(event) => onNavigate(event, "tech-stack")}
           aria-label="Scroll right to the tech stack"
-          className="absolute bottom-8 flex flex-col items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-white/85 transition-colors hover:text-white"
+          className="absolute bottom-4 flex flex-col items-center gap-1 text-xs font-medium uppercase tracking-[0.16em] text-white/85 transition-colors hover:text-white sm:bottom-8 sm:gap-2 sm:text-sm sm:tracking-[0.2em]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 2.5 }}
@@ -158,7 +157,7 @@ function Home({ scrollRef, onNavigate }) {
           <p className="modern">keep scrolling to explore :3</p>
           <motion.span
             aria-hidden="true"
-            className="text-2xl"
+            className="text-xl sm:text-2xl"
             animate={{ x: [0, 7, 0] }}
             transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -169,27 +168,26 @@ function Home({ scrollRef, onNavigate }) {
 
       <ParallaxSection
         id="tech-stack"
-        scrollRef={scrollRef}
-        contentClassName="items-center justify-center px-4 py-10 sm:px-6 sm:py-12"
+        contentClassName="items-center justify-center px-3 py-3 sm:px-6 sm:py-12"
       >
         <motion.div
-          className="flex w-full max-w-3xl flex-col items-center rounded-3xl border border-white/15 bg-stone-950/40 p-5 text-center shadow-2xl shadow-black/30 backdrop-blur-md sm:p-8"
+          className="flex w-full max-w-3xl flex-col items-center rounded-3xl border border-white/15 bg-stone-950/40 p-3 text-center shadow-2xl shadow-black/30 backdrop-blur-md sm:p-8"
           initial={{ opacity: 0, y: 48 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <h2 className="modern text-center text-3xl text-shadow-lg text-shadow-black/40 sm:text-4xl">
+          <h2           className="modern text-center text-2xl text-shadow-lg text-shadow-black/40 sm:text-4xl">
             My Tech Stack
           </h2>
-          <ul className="mt-5 grid w-full grid-cols-3 gap-3 sm:mt-6 sm:grid-cols-4 sm:gap-4">
+          <ul className="mt-3 grid w-full grid-cols-3 gap-1 sm:mt-6 sm:grid-cols-4 sm:gap-4">
             {techStack.map((technology) => (
               <li
                 key={technology.name}
-                className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-2.5 text-center text-xs font-medium shadow-lg shadow-black/20 transition-colors hover:bg-white/10 sm:gap-2 sm:px-3 sm:py-3 sm:text-sm"
+                className="flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/5 px-1.5 py-2 text-center text-[0.7rem] font-medium shadow-lg shadow-black/20 transition-colors hover:bg-white/10 sm:gap-2 sm:px-3 sm:py-3 sm:text-sm"
               >
                 {technology.img && (
-                  <div className="flex size-7 items-center justify-center sm:size-9">
+                  <div className="flex size-6 items-center justify-center sm:size-9">
                     {typeof technology.img === "string" ? (
                       <img
                         src={technology.img}
@@ -208,7 +206,7 @@ function Home({ scrollRef, onNavigate }) {
           <a
             href="#projects"
             onClick={(event) => onNavigate(event, "projects")}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-stone-950 shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 sm:py-3 sm:text-base"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-stone-950 shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-6 sm:px-6 sm:py-3 sm:text-base"
           >
             View My Projects
             <span aria-hidden="true">→</span>

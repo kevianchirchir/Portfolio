@@ -2,11 +2,10 @@
 import { motion } from "motion/react"
 import ParallaxSection from "./ParallaxSection.jsx"
 
-export default function About({ scrollRef }) {
+export default function About() {
   return (
     <ParallaxSection
       id="about"
-      scrollRef={scrollRef}
       contentClassName="justify-center px-5 py-24 sm:px-8 sm:py-28"
     >
       <motion.div

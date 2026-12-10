@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 .projects-page {
-  @apply h-screen min-h-screen overflow-x-hidden overflow-y-auto pb-20 text-white;
+  @apply overflow-x-hidden overflow-y-auto pb-20 text-white;
   padding-top: clamp(6rem, 11vh, 8rem);
 }
 
@@ -187,15 +187,20 @@
 /* Mobile responsive styles */
 @media (max-width: 640px) {
   .projects-page {
-    @apply h-screen min-h-screen pt-24;
+    @apply overflow-y-hidden pt-16 pb-8;
   }
 
   .projects-heading {
-    @apply mb-[1.4rem] px-5;
+    @apply mt-4 mb-4 px-4;
+  }
+
+  .projects-heading h1 {
+    font-size: clamp(2rem, 10vw, 2.4rem);
+    line-height: 1.2;
   }
 
   .projects-intro {
-    @apply max-w-[22rem] text-[0.95rem];
+    @apply mt-2 max-w-[22rem] text-sm;
   }
 
   .projects-eyebrow {
@@ -203,11 +208,11 @@
   }
 
   .projects-slider {
-    @apply gap-[0.9rem] px-5 pt-[0.8rem] pb-6;
+    @apply gap-3 px-4 pt-2 pb-4;
   }
 
   .project-card {
-    flex-basis: min(68vw, 15rem);
+    flex-basis: min(50vw, 13rem);
   }
 
   .slider-arrow {
@@ -223,15 +228,15 @@
   }
 
   .project-modal-gallery {
-    min-height: min(56vh, 29rem);
+    min-height: min(42dvh, 22rem);
   }
 
   .project-modal-details {
-    @apply overflow-visible p-6;
+    @apply overflow-visible p-4;
   }
 
   .project-modal-details h2 {
-    @apply mt-4;
+    @apply mt-3 text-[clamp(1.75rem,8vw,2.25rem)];
   }
 
   .project-modal-description {
