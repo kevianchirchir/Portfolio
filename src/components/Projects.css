@@ -181,7 +181,7 @@
 }
 
 .project-github-link:hover {
-  @apply -translate-y-0.5 bg-[#f1e9df];
+  @apply -translate-y-0.5 bg-taupe-500
 }
 
 .project-github-link img {

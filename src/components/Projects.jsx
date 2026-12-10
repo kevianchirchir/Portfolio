@@ -244,7 +244,6 @@ export default function Projects({ onNavigate }) {
                 >
                   <img src="/github.png" alt="" />
                   View on GitHub
-                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
               </motion.section>
